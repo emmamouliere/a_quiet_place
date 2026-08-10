@@ -1,0 +1,83 @@
+.ripple-selector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 0 8px;
+}
+
+.ripple-stage {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ripple-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* Centering is done via Framer Motion's x/y style props (see RippleIntensitySelector.tsx),
+     not a CSS transform — Framer Motion owns the transform for the scale animation and would
+     silently clobber a CSS translate() here, which is what caused the rings to render off-center. */
+  border-radius: 50%;
+  border: 1.5px solid;
+  display: block;
+  pointer-events: none;
+}
+
+.ripple-label-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+}
+
+.ripple-number {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--color-ink);
+  font-optical-sizing: auto;
+}
+
+.ripple-text {
+  font-size: 13px;
+  color: var(--color-ink-soft);
+  letter-spacing: 0.01em;
+}
+
+.ripple-description {
+  max-width: 320px;
+  min-height: 52px;
+  margin: 2px 0 0;
+  padding: 0 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+  text-align: center;
+}
+
+/* Visually hidden but keyboard-focusable radio buttons, for accessibility.
+   The pointer interaction lives on .ripple-stage; this is the keyboard/screen-reader path. */
+.ripple-sr-radios {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.ripple-sr-radio:focus-visible {
+  position: fixed;
+  width: auto;
+  height: auto;
+  padding: 8px 12px;
+  background: var(--color-surface);
+  border: 2px solid var(--color-lavender);
+  border-radius: 8px;
+  z-index: 50;
+}

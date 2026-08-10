@@ -1,0 +1,59 @@
+.thought-detail-top-right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.thought-menu-btn {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--color-ink-soft);
+  font-size: 15px;
+}
+
+.thought-menu-btn:hover {
+  background: var(--color-bg-soft);
+  color: var(--color-ink);
+}
+
+.thought-menu {
+  position: absolute;
+  top: 28px;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  padding: 6px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lifted);
+}
+
+.thought-menu-item {
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  text-align: left;
+  color: var(--color-ink);
+}
+
+.thought-menu-item:hover {
+  background: var(--color-bg-soft);
+}
+
+.thought-menu-danger {
+  color: #A44A3F;
+}
+
+.thought-menu-confirm-text {
+  padding: 6px 10px 2px;
+  font-size: 12.5px;
+  color: var(--color-ink-soft);
+}
