@@ -64,6 +64,9 @@ body {
   background: var(--color-bg);
   position: relative;
   box-shadow: var(--shadow-lifted);
+  /* Reserves space under the notch/status bar when running full-screen as an
+     installed app (viewport-fit=cover lets content draw under it otherwise). */
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 button {
